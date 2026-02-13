@@ -19,7 +19,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": [
@@ -28,6 +28,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
+    ".next/types/**/*.tsx",
+    ".next/dev/types/**/*.tsx",
     "**/*.mts"
   ],
   "exclude": ["node_modules"]
