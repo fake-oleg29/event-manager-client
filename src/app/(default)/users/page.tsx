@@ -1,8 +1,9 @@
-'use client';
-import { useUserStore } from '@/store/useUserStore';
-import { useEffect, useCallback } from 'react';
-import { USER_COLUMNS } from '@/config/user/columnConfig';
-import { Table } from '@/components/table';
+"use client";
+import { useUserStore } from "@/store/useUserStore";
+import { useEffect, useCallback } from "react";
+import { USER_COLUMNS } from "@/config/user/columnConfig";
+import { Table } from "@/components/table";
+import { Loading } from "@/components/ui/Loading";
 
 const UsersPage = () => {
   const { users, loading, error, fetchUsers } = useUserStore();
@@ -16,14 +17,7 @@ const UsersPage = () => {
   }, [handleFetchUsers]);
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
-          <p className="text-gray-600">Loading users...</p>
-        </div>
-      </div>
-    );
+    return <Loading message="Loading users..." />;
   }
 
   // if (error) {
@@ -48,15 +42,19 @@ const UsersPage = () => {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <p className="text-gray-500 text-lg mb-2">No users found</p>
-          <p className="text-gray-400 text-sm">There are no users in the system yet</p>
+          <p className="text-gray-400 text-sm">
+            There are no users in the system yet
+          </p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full">
-      <Table columns={USER_COLUMNS} data={users} />
+    <div className="w-full h-screen flex flex-col">
+      <div className="flex-1">
+        <Table columns={USER_COLUMNS} data={users} className="h-full" />
+      </div>
     </div>
   );
 };

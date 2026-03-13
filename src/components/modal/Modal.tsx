@@ -16,10 +16,10 @@ export default function Modal({
     description,
     children,
 }: ModalProps) {
-     return (
+    return (
         <Dialog.Root open={isOpen} onOpenChange={onClose}>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 bg-black/50 z-40 backdrop-blur-sm" />
+                <Dialog.Overlay className="fixed inset-0 bg-black/20 z-40 backdrop-blur-sm" />
                 
                 <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-2xl p-6 border border-gray-200 max-h-[90vh] overflow-y-auto">
                     <div className="flex items-center justify-between mb-4">

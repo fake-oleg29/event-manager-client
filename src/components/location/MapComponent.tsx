@@ -24,7 +24,10 @@ export default function MapComponent({
                 return;
             }
 
-            const map = L.default.map(mapRef.current, {
+            const container = mapRef.current;
+            if (!container) return; // guard for TypeScript and runtime
+
+            const map = L.default.map(container, {
                 center: initialLocation,
                 zoom: 13,
             });
