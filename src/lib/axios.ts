@@ -26,14 +26,6 @@ apiClient.interceptors.request.use(
         config.headers.Authorization = `Bearer ${token}`;
       }
     }
-
-    // Логування для дебагу
-    console.log("=== Axios Request ===");
-    console.log("URL:", config.url);
-    console.log("Method:", config.method);
-    console.log("Data:", config.data);
-    console.log("Content-Type:", config.headers["Content-Type"]);
-
     return config;
   },
   (error) => {
